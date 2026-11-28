@@ -1,8 +1,8 @@
-# Did Connecticut's Tax Cap Cut Casino Bonuses?
+# Bonus cap cost Connecticut's two operators $42M. Only one cut bonuses.
 
-Monthly regulator data for Connecticut's online casino market, Nov 2021 – Oct 2026. SQL in BigQuery, dashboard in Tableau.
+Monthly regulator data for Connecticut's online casino market, Nov 2021 – Oct 2026. SQL in BigQuery, one-page analysis in Tableau.
 
-🔗 **[Dashboard on Tableau Public](https://public.tableau.com/app/profile/anastasiia.bzhelenko/viz/CT_online_casino_promo_business/Dashboard)**
+🔗 **[One-page analysis on Tableau Public](https://public.tableau.com/app/profile/anastasiia.bzhelenko/viz/CT_online_casino_promo_business/Dashboard)**
 
 ![Dashboard](docs/dashboard.png)
 
@@ -35,7 +35,7 @@ Footnotes with all the rules: [`data/footnotes.md`](data/footnotes.md).
 3. **Built a monthly view** with promo per $1 of GGR, hold, and the cap for each month.
 4. **Compared the three cap periods** using SUM/SUM ratios, not averages of monthly ratios.
 5. **Put a price on the cap:** tax paid minus the tax that would be paid if all promo were deductible.
-6. **Built the dashboard** in Tableau from the monthly series.
+6. **Built the one-page analysis** in Tableau from the monthly series.
 
 ## Findings
 
@@ -57,7 +57,7 @@ For an operator in this market:
 ## What Went Wrong First
 
 - **I started from the wrong rule.** My first plan said the cap was *removed* in Oct 2022. The footnotes say it was *tightened* twice. Now I read the footnotes before I write the question.
-- **My first headline was "the cap made MPI cut bonuses."** Then I looked at the monthly rows, and the drop came three months later. That gap became the main finding.
+- **My first headline was "the cap made MPI cut bonuses."** Then I looked at the monthly rows, and the drop came three months later. That gap changed the story: the cut most likely wasn't about the cap.
 - **The first NULL check skipped columns.** `SAFE_CAST` turns bad values into NULL, and a NULL makes a rule check pass silently. I rewrote the check to cover every column and run before the rule checks.
 
 ## Data Checks
@@ -73,14 +73,13 @@ For an operator in this market:
 - **The first cap period is also the launch year.** Operators buy players with bonuses in the first months of a new market, so launch and cap effects can't be separated. This is the biggest weakness of the before/after comparison.
 - **Two operators and monthly totals only.** There are no players and no games, so no retention, ARPU or game mix.
 - **No control group.** The cap changed for both operators at the same time, so before/after can't prove cause.
-- **Brands aren't in the data.** Industry sources link MPI to DraftKings and Mohegan Digital to FanDuel, but that's an outside mapping.
 - **It's unclear whether bonus bets are counted in wagers,** and that affects hold.
 - **Promo is taken at face value** in the money numbers. The real cost of a bonus to the operator can be lower.
 
 ## Next Steps
 
-- **Connecticut sports betting** has the same operators and the same cap. If MPI's sports promo also dropped in January 2023, it was a company decision, not a reaction to the casino cap.
-- **Other states (NJ, PA, MI) in the same months.** If MPI cut bonuses everywhere, the cap had nothing to do with it.
+- **Connecticut sports betting** has the same operators and the same cap. If MPI's sports promo also dropped in January 2023, it was more likely a company decision than a reaction to the casino cap.
+- **Other states (NJ, PA, MI) in the same months.** If the same brand cut bonuses in other states too, the cap is unlikely to be the cause.
 
 ## How to Run
 
