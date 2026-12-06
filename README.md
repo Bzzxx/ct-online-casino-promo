@@ -1,4 +1,4 @@
-# Bonus cap cost Connecticut's two operators $42M. Only one cut bonuses.
+# Connecticut's bonus cap added $42M to two online casinos' tax in five years, but only one cut bonuses
 
 Monthly regulator data for Connecticut's online casino market, Nov 2021 – Oct 2026. SQL in BigQuery, one-page analysis in Tableau.
 
@@ -34,25 +34,25 @@ Footnotes with all the rules: [`data/footnotes.md`](data/footnotes.md).
 2. **Checked the regulator's own math.** I recomputed win, deduction, tax base and tax payment from the footnote rules for every row.
 3. **Built a monthly view** with promo per $1 of GGR, hold, and the cap for each month.
 4. **Compared the three cap periods** using SUM/SUM ratios, not averages of monthly ratios.
-5. **Put a price on the cap:** tax paid minus the tax that would be paid if all promo were deductible.
+5. **Put a price on the cap:** tax actually paid minus the tax that would be paid if all promo were deductible (no cap). The no-cap tax is floored at $0 per month: in 8 months MPI's promo was larger than its GGR, and tax can't go negative. Without the floor the total would be $52.4M, not $42.1M.
 6. **Built the one-page analysis** in Tableau from the monthly series.
 
 ## Findings
 
-- **The cap cost the two operators $42M in extra tax** over five years: $29.6M for MPI, $12.5M for Mohegan. That's about 10% of all the tax they paid.
-- **MPI gave out more in bonuses than it won in the first year:** $1.18 of promo per $1 of GGR. Then $0.38, then $0.19, about a 6× drop. Not all of it is cutting: monthly promo fell from $15.3M to $5.4M (2.8×) while monthly GGR grew from $13.0M to $27.8M (2.1×).
-- **But the cut didn't come with the cap change.** The cap dropped to 20% in Oct 2022. MPI kept spending $11.9–22.1M a month through December, then went down to $3.4M in January 2023. My guess is that the launch promotions ended, but aggregated data can't prove that.
-- **Mohegan didn't cut its bonuses. The cap did all the work.** It stayed at $0.14–0.22 per $1 of GGR, and in dollars it gave more every period ($1.2M → $2.9M → $5.8M a month). In the first year 100% of its promo was deductible. By the 15% period only 70% is.
-- **Why Mohegan didn't cut: the cap made bonuses only a little more expensive.** Only the part above 15% of GGR is taxed, about 7 cents per $1 of GGR, so the cap costs it about 1.2% of GGR. A bonus dollar above the cap costs $1.18 instead of $1. If bonuses bring in more than 18% extra, cutting them would lose money. MPI also ended up at the same ~$0.20, which looks like the market level. That part is my reasoning, not something the data proves.
-- **Both operators now sit above the cap almost every month** (35 and 36 of the last 37). That makes the tax rate predictable: 18% × (1 − 15%) ≈ 15.3% of GGR. The real rate is 15.4% for both.
+- **Without the cap, the two operators would have paid $42M less tax** over five years: $29.6M less for MPI, $12.5M less for Mohegan. That's about 10% of all the tax they paid. This is the cost of having a cap at all, not only of tightening it: $14.8M came in the 25% year, $6.7M in the 20% year and $20.6M in the 15% period.
+- **MPI gave out more in bonuses than it won in the first year:** $1.18 of promo per $1 of GGR. Then $0.38, then $0.19, about a 6× drop. Not all of it is cutting: monthly promo fell from $15.3M to $5.4M (2.8×) while monthly GGR grew from $13.0M to $27.8M (2.1×). Mohegan's GGR grew 3.2× over the same time. MPI's share of the two operators' GGR declined about 3 pp a year (60% in 2022 → 48% in 2026) with no break at the January 2023 cut, so the data doesn't link the cut to the share loss.
+- **But the cut didn't come with the cap change.** The cap dropped to 20% in Oct 2022. MPI kept spending $11.9–22.1M a month through December, then went down to $3.4M in January 2023. Its promo had already come down from the spring 2022 peaks ($32.2M in March, $30.0M in May) to $12–18M a month by the summer, before the cap changed, but the step down to today's level happened in January. My guess is that the launch promotions ended, but aggregated data can't prove that. The three-month gap alone is weak evidence, since January is also when annual budgets reset. A stronger hint: MPI was far above the cap already in the 25% year, when the cap cost it about 17% of GGR, and it didn't cut then. For an operator that far above the cap, an extra bonus dollar wasn't deductible at 25% or at 20%, so tightening the cap didn't change what that dollar cost.
+- **Mohegan didn't cut its bonuses; it gave more.** Promo per $1 of GGR rose from $0.14 to $0.21, then $0.22, and in dollars it gave more every period ($1.2M → $2.9M → $5.8M a month). The share of its promo that was deductible fell only because the cap shrank: 100% in the first year, 70% in the 15% period.
+- **Why Mohegan may not have cut: the cap made bonuses only a little more expensive.** Only the part above 15% of GGR loses the deduction, about 7 cents per $1 of GGR, so since Oct 2023 the cap has cost it about 1.2% of GGR on average (0.7–1.8% in single months). A bonus dollar above the cap loses the 18-cent tax deduction (20 cents from Oct 2026), so the cap only flips the decision for bonuses that pay back within 18 cents of break-even. MPI also ended up at about the same level as Mohegan (~$0.20). That part is my reasoning, not something the data proves.
+- **Both operators now sit above the cap almost every month** (35 and 36 of the last 37). That makes the tax rate predictable: 18% × (1 − 15%) ≈ 15.3% of GGR. The real rate is 15.4% for both. From Oct 2026 the tax is 20%, so the same math gives ≈ 17%.
 - **MPI's win didn't fall after the cut:** $16.7M in Dec 2022, $17.0M in Jan 2023, $19.0M in Mar 2023.
 
 ## Recommendations
 
 For an operator in this market:
-1. **Budget bonuses on after-tax cost.** Above the cap a bonus dollar costs $1.18, and from October 2026 (tax goes to 20%) it costs $1.20.
-2. **Test bonuses with a holdout before scaling them.** MPI cut most of its bonuses and its GGR kept growing, so part of the launch spend probably wasn't needed.
-3. **Don't cut just because the cap tightened.** For Mohegan the cap costs about 1.2% of GGR. Cutting only makes sense if the extra bonus dollar returns less than 18%.
+1. **Budget bonuses on after-tax cost.** Both operators are above the cap almost every month, so every extra bonus dollar gets no deduction: it loses 18 cents of tax relief, and 20 cents from October 2026 (tax goes to 20%).
+2. **Test bonuses with a holdout before scaling them.** Monthly totals can't show whether a bonus pays back; only a holdout can.
+3. **Don't cut just because the cap tightened.** For Mohegan the cap has cost about 1.2% of GGR since Oct 2023. The cap only changes the decision for bonuses that pay back within 18–20 cents of break-even.
 
 ## What Went Wrong First
 
@@ -73,7 +73,7 @@ For an operator in this market:
 - **The first cap period is also the launch year.** Operators buy players with bonuses in the first months of a new market, so launch and cap effects can't be separated. This is the biggest weakness of the before/after comparison.
 - **Two operators and monthly totals only.** There are no players and no games, so no retention, ARPU or game mix.
 - **No control group.** The cap changed for both operators at the same time, so before/after can't prove cause.
-- **It's unclear whether bonus bets are counted in wagers,** and that affects hold.
+- **It's unclear whether bonus bets are counted in wagers.** That affects hold and the absolute cost of a bonus dollar. The lost 18-cent deduction above the cap holds either way.
 - **Promo is taken at face value** in the money numbers. The real cost of a bonus to the operator can be lower.
 
 ## Next Steps
