@@ -1,8 +1,9 @@
 -- BigQuery
 -- What the deduction cap cost in money, per licensee and cap period.
 -- extra_tax_from_cap = tax actually paid minus the tax that would be paid
--- if all promo could be deducted. Uses the regulator's own formula (footnotes 4-5),
--- so months where promo is bigger than win don't overstate the cost.
+-- if all promo could be deducted (regulator's formula, footnotes 4-5). That no-cap tax
+-- is floored at $0 per month: tax can't go negative, so months where promo is bigger
+-- than win don't overstate the cost. Without the floor the total would be $52.4M, not $42.1M.
 -- approx_ngr = win - promo - tax: a rough company-style NGR (promo at face value).
 WITH monthly AS (
   -- one row per licensee per month

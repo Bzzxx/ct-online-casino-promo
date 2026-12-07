@@ -1,6 +1,6 @@
 -- BigQuery
 -- One row per licensee per month, two main licensees, for the Tableau chart
--- (promo intensity over time with lines at Oct 2022 and Oct 2023 cap changes).
+-- (promo per $1 of win by month, with the cap shown as a step by cap_period).
 SELECT
   licensee,
   month_end,
