@@ -1,4 +1,3 @@
--- BigQuery
 -- Checks that reported figures follow the regulator's own rules (dataset footnotes 4 and 5).
 -- Tolerance $1-2 = rounding in the source.
 -- Expected: all four counts = 0

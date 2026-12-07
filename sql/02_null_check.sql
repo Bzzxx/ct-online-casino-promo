@@ -1,4 +1,3 @@
--- BigQuery
 -- SAFE_CAST returns NULL instead of failing, so every parsed column is checked here.
 -- Run this BEFORE 03_rule_checks.sql: a NULL makes a rule check silently pass.
 -- Expected: row_count = 235, every null_* = 0

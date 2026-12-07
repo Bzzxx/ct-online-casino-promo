@@ -1,4 +1,3 @@
--- BigQuery
 -- One row per licensee: share of total win, months reported, months with negative win.
 -- Justifies focusing on the two main licensees.
 SELECT

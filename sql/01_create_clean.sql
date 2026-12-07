@@ -1,4 +1,3 @@
--- BigQuery
 -- Raw table: all columns loaded as STRING (numbers contain thousands separators,
 -- month is text like "2026 Oct 31 12:00:00 AM").
 -- Output grain: one row per licensee per month

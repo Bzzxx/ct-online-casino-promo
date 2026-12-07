@@ -1,4 +1,3 @@
--- BigQuery
 -- One row per licensee per month, with derived metrics.
 -- Monthly ratios are for charts only; period comparisons use SUM/SUM (see 05).
 CREATE OR REPLACE VIEW `ct-gaming.ct_gaming.operator_month_metrics` AS

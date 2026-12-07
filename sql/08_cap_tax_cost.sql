@@ -1,4 +1,3 @@
--- BigQuery
 -- What the deduction cap cost in money, per licensee and cap period.
 -- extra_tax_from_cap = tax actually paid minus the tax that would be paid
 -- if all promo could be deducted (regulator's formula, footnotes 4-5). That no-cap tax

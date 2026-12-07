@@ -1,4 +1,3 @@
--- BigQuery
 -- One row per licensee per month, two main licensees, for the Tableau chart
 -- (promo per $1 of win by month, with the cap shown as a step by cap_period).
 SELECT

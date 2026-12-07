@@ -1,4 +1,3 @@
--- BigQuery
 -- One row per licensee per cap period, two main licensees only (~99.7% of total win).
 -- Ratios are SUM/SUM, not averages of monthly ratios (small-win months would distort them).
 SELECT
